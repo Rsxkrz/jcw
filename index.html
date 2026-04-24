@@ -1,0 +1,800 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JCW Elevadores | 25 Anos de Excelência em Transporte Vertical</title>
+    <meta name="description" content="Líder em manutenção e modernização de elevadores na Baixada Santista. 25 anos de tradição, engenharia de ponta e segurança para o seu patrimônio.">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800&family=Prata&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* ================= VARIÁVEIS DE DESIGN ================= */
+        :root {
+            --bg-dark: #0a0e14;
+            --bg-surface: #111622;
+            --bg-card: rgba(255, 255, 255, 0.02);
+            --gold: #C5A059;
+            --gold-light: #E2C28A;
+            --text-main: #F4F6F8;
+            --text-muted: #8E9CAE;
+            --border: rgba(197, 160, 89, 0.2);
+            --border-light: rgba(255, 255, 255, 0.05);
+            --transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            --font-serif: 'Prata', serif;
+        }
+
+        /* ================= RESET & SETUP BÁSICO ================= */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        html { scroll-behavior: smooth; }
+        
+        body { 
+            background-color: var(--bg-dark); 
+            color: var(--text-main); 
+            font-family: 'Montserrat', sans-serif;
+            overflow-x: hidden;
+            line-height: 1.7;
+        }
+
+        a { text-decoration: none; color: inherit; }
+        ul { list-style: none; }
+        img { max-width: 100%; display: block; object-fit: cover; }
+        
+        /* Scrollbar Personalizada */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: var(--bg-dark); }
+        ::-webkit-scrollbar-thumb { background: var(--gold); border-radius: 4px; }
+
+        /* ================= LOADER INICIAL ================= */
+        #loader {
+            position: fixed; inset: 0;
+            background: var(--bg-dark); z-index: 9999;
+            display: flex; flex-direction: column; justify-content: center; align-items: center;
+            transition: opacity 0.8s ease, visibility 0.8s ease;
+        }
+        .loader-logo { font-size: 32px; font-weight: 800; letter-spacing: 4px; margin-bottom: 10px; }
+        .loader-logo span { color: var(--gold); }
+        .loader-sub { font-size: 10px; text-transform: uppercase; letter-spacing: 5px; color: var(--text-muted); }
+        .loader-bar { width: 150px; height: 1px; background: rgba(255,255,255,0.1); margin: 20px auto 0; position: relative; overflow: hidden; }
+        .loader-bar::after {
+            content: ''; position: absolute; left: -100%; top: 0; height: 100%; width: 100%;
+            background: var(--gold); animation: load-anim 1.5s infinite;
+        }
+        @keyframes load-anim { 100% { left: 100%; } }
+
+        /* ================= CABEÇALHO & NAVEGAÇÃO ================= */
+        header {
+            position: fixed; top: 0; width: 100%; z-index: 1000;
+            padding: 30px 5%; display: flex; justify-content: space-between; align-items: center;
+            transition: var(--transition);
+        }
+        header.scrolled {
+            background: rgba(10, 14, 20, 0.95);
+            padding: 15px 5%;
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border-light);
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.5);
+        }
+        .logo { font-size: 24px; font-weight: 800; letter-spacing: 2px; position: relative; }
+        .logo span { color: var(--gold); }
+        .logo::after {
+            content: '25 ANOS'; position: absolute; top: -12px; right: -40px;
+            font-size: 8px; background: var(--gold); color: var(--bg-dark);
+            padding: 2px 5px; font-weight: 700; border-radius: 2px; letter-spacing: 0.5px;
+        }
+        
+        nav ul { display: flex; gap: 40px; }
+        nav ul li a { 
+            font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 2px; 
+            color: var(--text-muted); transition: var(--transition);
+        }
+        nav ul li a:hover, nav ul li a.active { 
+            color: var(--text-main);
+            text-shadow: 0 0 10px rgba(197, 160, 89, 0.3);
+        }
+        
+        .menu-toggle { display: none; font-size: 24px; cursor: pointer; color: var(--text-main); }
+
+        /* ================= BOTÕES PADRÃO ================= */
+        .btn {
+            display: inline-flex; align-items: center; justify-content: center;
+            padding: 18px 38px; font-size: 12px; font-weight: 700; text-transform: uppercase;
+            letter-spacing: 2px; cursor: pointer; transition: var(--transition);
+            border-radius: 2px;
+        }
+        .btn-gold {
+            background: var(--gold); color: var(--bg-dark);
+            border: 1px solid var(--gold);
+        }
+        .btn-gold:hover { 
+            background: transparent; color: var(--gold); 
+            box-shadow: 0 10px 20px rgba(197, 160, 89, 0.15); 
+        }
+        .btn-outline {
+            background: transparent; color: var(--text-main);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        .btn-outline:hover { border-color: var(--gold); color: var(--gold); }
+
+        /* ================= SEÇÃO HERO (BUG RESOLVIDO AQUI) ================= */
+        #hero {
+            /* Trocamos height fixo por min-height para garantir que sempre cabe o conteúdo */
+            min-height: 100vh; position: relative; 
+            display: flex; align-items: center; 
+            
+            /* ADD PADDING: 120px no topo p/ não bater no menu, 160px em baixo p/ não engolir os botões na barra preta */
+            padding: 120px 10% 160px; 
+            overflow: hidden;
+        }
+        .hero-bg {
+            position: absolute; inset: 0;
+            background: linear-gradient(rgba(10, 14, 20, 0.8), rgba(10, 14, 20, 0.9)), 
+                        url('https://images.unsplash.com/photo-1600585154340-be6161a56a0c?q=80&w=2070') center/cover no-repeat;
+            z-index: 0; transform: scale(1.05); transition: transform 10s ease;
+        }
+        #hero:hover .hero-bg { transform: scale(1); }
+        
+        .hero-content { position: relative; z-index: 2; max-width: 800px; }
+        .hero-tag {
+            display: inline-block; font-size: 11px; font-weight: 700; text-transform: uppercase;
+            letter-spacing: 4px; color: var(--gold); margin-bottom: 20px;
+        }
+        .hero-content h1 { font-size: 4rem; font-weight: 800; line-height: 1.1; margin-bottom: 25px; letter-spacing: -1px; }
+        .hero-content p { font-size: 1.2rem; color: var(--text-muted); font-weight: 300; margin-bottom: 40px; max-width: 600px; }
+        .hero-btns { display: flex; gap: 20px; }
+
+        /* Barra de Estatísticas */
+        .stats-bar {
+            position: absolute; bottom: 0; left: 0; width: 100%;
+            background: rgba(17, 22, 34, 0.8); backdrop-filter: blur(20px);
+            border-top: 1px solid var(--border-light);
+            display: grid; grid-template-columns: repeat(4, 1fr);
+            padding: 30px 10%; z-index: 2;
+        }
+        .stat-item { text-align: center; }
+        .stat-number { 
+            font-family: var(--font-serif); font-size: 2.5rem; color: var(--gold); 
+            display: block; font-weight: 700;
+        }
+        .stat-title { font-size: 11px; text-transform: uppercase; letter-spacing: 2px; color: var(--text-muted); }
+
+        /* ================= SEÇÕES GERAIS ================= */
+        section { padding: 120px 10%; position: relative; }
+        .section-header { text-align: center; margin-bottom: 80px; }
+        .section-tag { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 3px; color: var(--gold); display: block; margin-bottom: 10px; }
+        .section-title { font-size: 2.8rem; font-weight: 700; letter-spacing: -1px; }
+        .section-title span { font-family: var(--font-serif); font-weight: 400; font-style: italic; }
+
+        /* ================= QUEM SOMOS ================= */
+        .about-grid { display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 80px; align-items: center; }
+        .about-text h3 { font-size: 2rem; margin-bottom: 20px; line-height: 1.3; }
+        .about-text p { color: var(--text-muted); margin-bottom: 25px; }
+        .signature { margin-top: 40px; }
+        .signature-title { font-size: 12px; color: var(--gold); text-transform: uppercase; letter-spacing: 1px; display: block; margin-top: 5px; }
+
+        .about-image-stack { position: relative; }
+        .img-main { width: 90%; box-shadow: 0 30px 60px rgba(0,0,0,0.4); border-radius: 4px; }
+        .badge-years {
+            position: absolute; bottom: -30px; right: 0; background: var(--gold);
+            color: var(--bg-dark); padding: 40px; text-align: center;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.3); border-radius: 4px;
+        }
+        .badge-years span { font-family: var(--font-serif); font-size: 4rem; font-weight: 700; display: block; line-height: 1; }
+        .badge-years p { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 2px; margin-top: 5px; }
+
+        /* ================= SERVIÇOS ================= */
+        #servicos { background: var(--bg-surface); }
+        .services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 30px; }
+        .service-card {
+            background: var(--bg-card); padding: 50px 40px; border-radius: 6px;
+            border: 1px solid var(--border-light); transition: var(--transition);
+            display: flex; flex-direction: column; height: 100%;
+        }
+        .service-card:hover { border-color: var(--border); transform: translateY(-5px); background: rgba(255,255,255,0.03); }
+        .service-icon { font-size: 35px; color: var(--gold); margin-bottom: 30px; }
+        .service-card h3 { font-size: 1.4rem; margin-bottom: 15px; }
+        .service-card p { color: var(--text-muted); font-size: 0.95rem; margin-bottom: 30px; flex-grow: 1; }
+        .service-link { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 2px; color: var(--gold); display: inline-flex; align-items: center; gap: 10px; width: fit-content; }
+        .service-card:hover .service-link i { transform: translateX(5px); }
+
+        /* ================= PORTFÓLIO ================= */
+        .portfolio-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 15px; }
+        .portfolio-item { position: relative; overflow: hidden; height: 450px; cursor: pointer; border-radius: 4px; }
+        .portfolio-item img { width: 100%; height: 100%; transition: var(--transition); filter: grayscale(0.4); }
+        .portfolio-desc {
+            position: absolute; bottom: 0; left: 0; width: 100%; padding: 40px;
+            background: linear-gradient(transparent, rgba(10, 14, 20, 0.95));
+            opacity: 0; transition: var(--transition); transform: translateY(20px);
+        }
+        .portfolio-item:hover img { transform: scale(1.05); filter: grayscale(0); }
+        .portfolio-item:hover .portfolio-desc { opacity: 1; transform: translateY(0); }
+        .portfolio-desc span { font-size: 10px; color: var(--gold); text-transform: uppercase; letter-spacing: 2px; }
+        .portfolio-desc h4 { font-size: 1.5rem; margin-top: 5px; }
+
+        /* ================= FAQ ================= */
+        #faq { background: var(--bg-surface); }
+        .faq-container { max-width: 800px; margin: 0 auto; }
+        .faq-item { border-bottom: 1px solid var(--border-light); }
+        .faq-question { 
+            width: 100%; text-align: left; background: none; border: none; color: var(--text-main);
+            padding: 25px 0; cursor: pointer; display: flex; justify-content: space-between; align-items: center;
+            font-family: inherit;
+        }
+        .faq-question h4 { font-size: 1.2rem; font-weight: 600; padding-right: 20px; }
+        .faq-question i { color: var(--gold); transition: var(--transition); }
+        .faq-answer { max-height: 0; overflow: hidden; transition: var(--transition); color: var(--text-muted); font-size: 0.95rem; }
+        .faq-item.active .faq-answer { max-height: 200px; padding-bottom: 25px; }
+        .faq-item.active .faq-question i { transform: rotate(180deg); }
+
+        /* ================= DEPOIMENTOS ================= */
+        .testimonial-slider { max-width: 800px; margin: 0 auto; text-align: center; position: relative; }
+        .testi-item { display: none; animation: fadeIn 0.8s ease; }
+        .testi-item.active { display: block; }
+        .testi-text { font-family: var(--font-serif); font-size: 1.8rem; font-style: italic; line-height: 1.5; margin-bottom: 30px; color: #e2e8f0; }
+        .testi-author { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 2px; color: var(--gold); display: block; }
+        .testi-role { font-size: 11px; color: var(--text-muted); margin-top: 5px; display: block; }
+        
+        .slider-nav { display: flex; justify-content: center; gap: 15px; margin-top: 40px; }
+        .nav-dot { 
+            width: 10px; height: 10px; background: rgba(255,255,255,0.2); 
+            border-radius: 50%; cursor: pointer; transition: var(--transition); border: none;
+        }
+        .nav-dot.active { background: var(--gold); transform: scale(1.3); }
+
+        /* ================= CONTATO ================= */
+        .contact-grid { display: grid; grid-template-columns: 0.8fr 1.2fr; gap: 80px; }
+        .contact-info h3 { font-size: 2rem; margin-bottom: 20px; }
+        .contact-info p { color: var(--text-muted); margin-bottom: 40px; }
+        .c-item { display: flex; gap: 20px; margin-bottom: 30px; align-items: center; }
+        .c-item i { width: 50px; height: 50px; border: 1px solid var(--border); display: flex; justify-content: center; align-items: center; color: var(--gold); font-size: 18px; border-radius: 4px; }
+        .c-item div span { display: block; font-size: 14px; color: #fff; }
+        .c-item div small { font-size: 12px; color: var(--text-muted); text-transform: uppercase; letter-spacing: 1px; }
+
+        .form-group { position: relative; margin-bottom: 30px; }
+        .form-group input, .form-group textarea {
+            width: 100%; padding: 15px 0; background: transparent; border: none;
+            border-bottom: 1px solid rgba(255,255,255,0.2); color: #fff; font-family: inherit;
+            font-size: 14px; outline: none; transition: var(--transition);
+        }
+        .form-group textarea { resize: vertical; min-height: 100px; }
+        .form-group input:focus, .form-group textarea:focus { border-color: var(--gold); }
+        .form-group label {
+            position: absolute; left: 0; top: 15px; color: var(--text-muted);
+            font-size: 14px; pointer-events: none; transition: var(--transition);
+        }
+        .form-group input:focus ~ label, .form-group input:valid ~ label,
+        .form-group textarea:focus ~ label, .form-group textarea:valid ~ label {
+            top: -15px; font-size: 11px; color: var(--gold); text-transform: uppercase; letter-spacing: 1px;
+        }
+
+        /* ================= FOOTER ================= */
+        footer { background: #070a0e; padding: 80px 10% 40px; border-top: 1px solid var(--border-light); }
+        .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 50px; margin-bottom: 60px; }
+        .footer-about p { color: var(--text-muted); font-size: 14px; margin-top: 20px; max-width: 350px; }
+        .footer-title { font-size: 12px; text-transform: uppercase; letter-spacing: 2px; color: #fff; margin-bottom: 25px; }
+        .footer-links li { margin-bottom: 12px; }
+        .footer-links a { color: var(--text-muted); font-size: 14px; transition: var(--transition); }
+        .footer-links a:hover { color: var(--gold); padding-left: 5px; }
+        .social-links { display: flex; gap: 15px; }
+        .social-links a { width: 40px; height: 40px; border: 1px solid rgba(255,255,255,0.1); display: flex; justify-content: center; align-items: center; color: var(--text-muted); transition: var(--transition); border-radius: 4px; }
+        .social-links a:hover { border-color: var(--gold); color: var(--gold); transform: translateY(-3px); }
+        .footer-bottom { border-top: 1px solid rgba(255,255,255,0.02); padding-top: 30px; display: flex; flex-wrap: wrap; gap: 20px; justify-content: space-between; font-size: 12px; color: #4b5563; }
+
+        /* ================= WHATSAPP FLOATING ================= */
+        .fab-whatsapp {
+            position: fixed; bottom: 30px; right: 30px; background: #25D366; color: white;
+            width: 60px; height: 60px; border-radius: 50%; display: flex; justify-content: center; align-items: center;
+            font-size: 30px; box-shadow: 0 10px 20px rgba(0,0,0,0.3); z-index: 1000; transition: var(--transition);
+        }
+        .fab-whatsapp:hover { transform: translateY(-5px); background: #1EBE57; }
+
+        /* ================= ANIMAÇÕES ================= */
+        .reveal { opacity: 0; transform: translateY(40px); transition: all 0.8s ease-out; }
+        .reveal.active { opacity: 1; transform: translateY(0); }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+        /* ================= RESPONSIVIDADE ================= */
+        @media (max-width: 1024px) {
+            .hero-content h1 { font-size: 3rem; }
+        }
+        
+        @media (max-width: 768px) {
+            header { padding: 20px 5%; }
+            .menu-toggle { display: block; }
+            
+            nav ul {
+                position: absolute; top: 100%; left: -100%; width: 100%; 
+                background: rgba(17, 22, 34, 0.98); backdrop-filter: blur(10px);
+                flex-direction: column; text-align: center; padding: 40px 0; gap: 25px; 
+                transition: var(--transition); border-bottom: 1px solid var(--border-light);
+            }
+            nav ul.active { left: 0; }
+            
+            .hero-content h1 { font-size: 2.5rem; }
+            .hero-btns { flex-direction: column; }
+            
+            /* No celular, a barra de estatísticas ocupa mais altura (2 linhas). 
+               Então precisamos aumentar ainda mais o padding inferior da tela inicial para não bater! */
+            #hero { padding: 100px 5% 260px; }
+            
+            .stats-bar { grid-template-columns: repeat(2, 1fr); gap: 30px 15px; }
+            
+            .about-grid, .contact-grid, .footer-grid { grid-template-columns: 1fr; }
+            section { padding: 80px 5%; }
+            
+            .badge-years { bottom: -20px; right: -10px; padding: 25px; }
+            .badge-years span { font-size: 3rem; }
+            
+            .testi-text { font-size: 1.3rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Loader -->
+    <div id="loader">
+        <div class="loader-logo">JCW<span>.</span></div>
+        <div class="loader-sub">Engenharia em Elevadores</div>
+        <div class="loader-bar"></div>
+    </div>
+
+    <!-- Cabeçalho -->
+    <header id="header">
+        <a href="#" class="logo" aria-label="Ir para o topo">JCW<span>.</span></a>
+        <nav>
+            <ul id="nav-links">
+                <li><a href="#hero">Início</a></li>
+                <li><a href="#sobre">Sobre Nós</a></li>
+                <li><a href="#servicos">Serviços</a></li>
+                <li><a href="#portfolio">Projetos</a></li>
+                <li><a href="#contato">Contato</a></li>
+            </ul>
+        </nav>
+        <button class="menu-toggle" id="mobile-menu" aria-label="Abrir Menu" style="background: none; border: none;">
+            <i class="fas fa-bars"></i>
+        </button>
+    </header>
+
+    <main>
+        <!-- Hero Section -->
+        <section id="hero">
+            <div class="hero-bg"></div>
+            <div class="hero-content">
+                <span class="hero-tag">Tradição e Alta Performance</span>
+                <h1>Engenharia de elevadores que desafia o tempo.</h1>
+                <p>Há um quarto de século garantindo soluções inteligentes, seguras e de alto padrão em transporte vertical na Baixada Santista.</p>
+                <div class="hero-btns">
+                    <a href="#contato" class="btn btn-gold">Consultoria Técnica</a>
+                    <a href="#sobre" class="btn btn-outline">Nossa História</a>
+                </div>
+            </div>
+
+            <!-- Barra de Estatísticas -->
+            <div class="stats-bar">
+                <div class="stat-item">
+                    <span class="stat-number" data-target="25">0</span>
+                    <span class="stat-title">Anos de Mercado</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number" data-target="1500">0</span>
+                    <span class="stat-title">Equipamentos Atendidos</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number" data-target="300">0</span>
+                    <span class="stat-title">Contratos Ativos</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number" data-target="24">0</span>
+                    <span class="stat-title">Horas de Suporte</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sobre -->
+        <section id="sobre">
+            <div class="about-grid">
+                <div class="about-text reveal">
+                    <span class="section-tag">Quem Somos</span>
+                    <h2 class="section-title">A herança de construir um legado <span>seguro</span>.</h2>
+                    <p style="font-size: 1.1rem; color: #fff; margin-top: 20px;">Fundada em 1998, a JCW Elevadores moldou o mercado de transporte vertical na Baixada Santista com base em um pilar inegociável: a excelência técnica.</p>
+                    <p>O que começou como um pequeno escritório de engenharia, hoje se tornou o maior sinônimo de confiabilidade para administradoras de condomínios e síndicos profissionais da região. Nós não apenas consertamos elevadores; protegemos vidas e valorizamos o patrimônio com tecnologia de ponta e equipe certificada pelo CREA.</p>
+                    
+                    <div class="signature">
+                        <span style="font-family: var(--font-serif); font-size: 24px; color: #fff;">Diretoria JCW</span>
+                        <span class="signature-title">Engenharia e Gestão</span>
+                    </div>
+                </div>
+                <div class="about-image-stack reveal">
+                    <img src="https://images.unsplash.com/photo-1517048676732-d65bc937f952?q=80&w=2070" alt="Engenheiros da equipe JCW analisando plantas" class="img-main">
+                    <div class="badge-years">
+                        <span class="stat-number" data-target="25">0</span>
+                        <p>Anos de<br>Experiência</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Serviços -->
+        <section id="servicos">
+            <div class="section-header reveal">
+                <span class="section-tag">Especialidades</span>
+                <h2 class="section-title">Nossos Serviços <span>Premium</span></h2>
+            </div>
+            <div class="services-grid">
+                <article class="service-card reveal">
+                    <i class="fas fa-shield-alt service-icon"></i>
+                    <h3>Manutenção Preventiva</h3>
+                    <p>Vistorias mensais minuciosas com lubrificação e testes de segurança para garantir zero paralisações no seu condomínio.</p>
+                    <a href="#contato" class="service-link">Saiba Mais <i class="fas fa-arrow-right"></i></a>
+                </article>
+                <article class="service-card reveal" style="transition-delay: 0.1s;">
+                    <i class="fas fa-tachometer-alt service-icon"></i>
+                    <h3>Modernização Tecnológica</h3>
+                    <p>Atualize a performance e o design do seu elevador. Reduza em até 40% o consumo de energia elétrica do condomínio.</p>
+                    <a href="#contato" class="service-link">Saiba Mais <i class="fas fa-arrow-right"></i></a>
+                </article>
+                <article class="service-card reveal" style="transition-delay: 0.2s;">
+                    <i class="fas fa-tools service-icon"></i>
+                    <h3>Atendimento 24h</h3>
+                    <p>Um time de plantonistas focado exclusivamente em chamados de emergência, com frota rápida e cobertura total na região.</p>
+                    <a href="#contato" class="service-link">Saiba Mais <i class="fas fa-arrow-right"></i></a>
+                </article>
+            </div>
+        </section>
+
+        <!-- Portfólio -->
+        <section id="portfolio">
+            <div class="section-header reveal">
+                <span class="section-tag">Estética & Engenharia</span>
+                <h2 class="section-title">Portfólio de <span>Projetos</span></h2>
+            </div>
+            <div class="portfolio-grid">
+                <div class="portfolio-item reveal">
+                    <img src="https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?q=80&w=2070" alt="Interior moderno do elevador no Residencial Diamond">
+                    <div class="portfolio-desc">
+                        <span>Modernização Estética</span>
+                        <h4>Residencial Diamond</h4>
+                    </div>
+                </div>
+                <div class="portfolio-item reveal" style="transition-delay: 0.1s;">
+                    <img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?q=80&w=2070" alt="Fachada do edifício Corporate Center Santos">
+                    <div class="portfolio-desc">
+                        <span>Instalação Integral</span>
+                        <h4>Corporate Center Santos</h4>
+                    </div>
+                </div>
+                <div class="portfolio-item reveal" style="transition-delay: 0.2s;">
+                    <img src="https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?q=80&w=2070" alt="Detalhe do comando digital em cabine de elevador">
+                    <div class="portfolio-desc">
+                        <span>Comando Digital</span>
+                        <h4>Edifício Imperador</h4>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- FAQ -->
+        <section id="faq">
+            <div class="section-header reveal">
+                <span class="section-tag">Dúvidas</span>
+                <h2 class="section-title">Perguntas <span>Frequentes</span></h2>
+            </div>
+            <div class="faq-container reveal">
+                <div class="faq-item">
+                    <button class="faq-question">
+                        <h4>A JCW atende outras marcas de elevadores?</h4>
+                        <i class="fas fa-chevron-down"></i>
+                    </button>
+                    <div class="faq-answer">
+                        <p>Sim. Nossa equipe possui treinamento contínuo e tecnologia para prestar assistência e manutenção preventiva e corretiva em equipamentos multimarcas, sempre seguindo as normas técnicas vigentes.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <button class="faq-question">
+                        <h4>Qual o tempo médio de resposta em emergências?</h4>
+                        <i class="fas fa-chevron-down"></i>
+                    </button>
+                    <div class="faq-answer">
+                        <p>Com nossa frota posicionada estrategicamente pela Baixada Santista, o tempo médio para atendimento de resgate de pessoas presas em cabines é de até 30 minutos.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <button class="faq-question">
+                        <h4>Vocês emitem Laudo Técnico (RIA)?</h4>
+                        <i class="fas fa-chevron-down"></i>
+                    </button>
+                    <div class="faq-answer">
+                        <p>Sim, somos inteiramente regularizados e emitimos o Relatório de Inspeção Anual (RIA) assinado por um engenheiro mecânico legalmente registrado no CREA-SP.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Depoimentos -->
+        <section id="depoimentos">
+            <div class="testimonial-slider reveal">
+                <div class="testi-item active">
+                    <p class="testi-text">"Os 25 anos de experiência da JCW são nítidos na prática. Nosso condomínio nunca mais teve problemas crônicos nos elevadores após assinarmos o contrato."</p>
+                    <span class="testi-author">Dr. Fernando Costa</span>
+                    <span class="testi-role">Síndico Profissional - Santos/SP</span>
+                </div>
+                <div class="testi-item">
+                    <p class="testi-text">"A equipe de engenharia deles realizou a modernização estética e dos quadros de comando sem gerar grandes transtornos para os moradores. Profissionalismo exemplar."</p>
+                    <span class="testi-author">Marta Guimarães</span>
+                    <span class="testi-role">Administradora de Condomínios - Guarujá/SP</span>
+                </div>
+                
+                <div class="slider-nav">
+                    <button class="nav-dot active" aria-label="Depoimento 1"></button>
+                    <button class="nav-dot" aria-label="Depoimento 2"></button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contato -->
+        <section id="contato">
+            <div class="contact-grid">
+                <div class="contact-info reveal">
+                    <span class="section-tag">Contato</span>
+                    <h3>Pronto para elevar o nível do seu condomínio?</h3>
+                    <p>Nossos engenheiros e consultores técnicos estão a postos para agendar uma vistoria minuciosa, sem custo e sem compromisso, no seu prédio.</p>
+                    
+                    <div class="c-item">
+                        <i class="fab fa-whatsapp"></i>
+                        <div>
+                            <small>Fale Diretamente</small>
+                            <span>(13) 99999-9999</span>
+                        </div>
+                    </div>
+                    <div class="c-item">
+                        <i class="fas fa-envelope"></i>
+                        <div>
+                            <small>E-mail Corporativo</small>
+                            <span>comercial@jcwelevadores.com.br</span>
+                        </div>
+                    </div>
+                    <div class="c-item">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <div>
+                            <small>Sede Administrativa</small>
+                            <span>Av. Ana Costa, Gonzaga - Santos/SP</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="contact-form reveal">
+                    <form id="formContato">
+                        <div class="form-group">
+                            <input type="text" id="nome" required>
+                            <label for="nome">Seu Nome</label>
+                        </div>
+                        <div class="form-group">
+                            <input type="email" id="email" required>
+                            <label for="email">E-mail Corporativo</label>
+                        </div>
+                        <div class="form-group">
+                            <input type="text" id="assunto" required>
+                            <label for="assunto">Condomínio / Empresa</label>
+                        </div>
+                        <div class="form-group">
+                            <textarea id="msg" required></textarea>
+                            <label for="msg">Como podemos ajudar?</label>
+                        </div>
+                        <button type="submit" class="btn btn-gold" style="width:100%;">Enviar Solicitação</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-about">
+                <div class="logo">JCW<span>.</span></div>
+                <p>Elevando o padrão de segurança e sofisticação em transporte vertical no litoral paulista há mais de duas décadas.</p>
+            </div>
+            <div>
+                <h4 class="footer-title">Atalhos</h4>
+                <ul class="footer-links">
+                    <li><a href="#hero">Início</a></li>
+                    <li><a href="#sobre">Empresa</a></li>
+                    <li><a href="#servicos">Serviços</a></li>
+                    <li><a href="#contato">Orçamentos</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="footer-title">Redes Sociais</h4>
+                <div class="social-links">
+                    <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                    <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                    <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <span>&copy; 1998 - 2023 JCW Elevadores. Todos os direitos reservados.</span>
+            <span>Orgulhosamente estabelecida na Baixada Santista.</span>
+        </div>
+    </footer>
+
+    <!-- Botão WhatsApp Flutuante -->
+    <a href="https://wa.me/5513999999999" target="_blank" class="fab-whatsapp" aria-label="Atendimento via WhatsApp">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <!-- ================= JAVASCRIPT OTIMIZADO ================= -->
+    <script>
+        // 1. Ocultar Loader ao carregar a página
+        window.addEventListener('load', () => {
+            const loader = document.getElementById('loader');
+            setTimeout(() => {
+                loader.style.opacity = '0';
+                loader.style.visibility = 'hidden';
+            }, 800);
+        });
+
+        // 2. Comportamento do Menu Mobile (com fechamento automático ao clicar)
+        const mobileMenu = document.getElementById('mobile-menu');
+        const navLinks = document.getElementById('nav-links');
+        const links = navLinks.querySelectorAll('a');
+
+        mobileMenu.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+        });
+
+        links.forEach(link => {
+            link.addEventListener('click', () => {
+                navLinks.classList.remove('active');
+            });
+        });
+
+        // 3. Efeito Glassmorphism no Header ao scrollar
+        const header = document.getElementById('header');
+        window.addEventListener('scroll', () => {
+            header.classList.toggle('scrolled', window.scrollY > 50);
+        }, { passive: true });
+
+        // 4. API Moderna: IntersectionObserver para Reveals e Contadores (Melhor Performance)
+        const observerOptions = {
+            root: null,
+            rootMargin: '0px',
+            threshold: 0.15
+        };
+
+        // Animação de Surgimento (Reveal)
+        const revealObserver = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                    observer.unobserve(entry.target); // Só anima a primeira vez
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.reveal').forEach(element => {
+            revealObserver.observe(element);
+        });
+
+        // Animação Inteligente dos Contadores de Números
+        // Resolve o bug de o contador começar antes do elemento aparecer na tela!
+        const numberObserver = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const el = entry.target;
+                    const target = +el.getAttribute('data-target');
+                    let current = 0;
+                    
+                    // Velocidade baseada no número alvo para terminar de forma sincronizada
+                    const increment = target / 60; 
+
+                    const updateCount = () => {
+                        current += increment;
+                        if (current < target) {
+                            el.innerText = Math.ceil(current);
+                            requestAnimationFrame(updateCount); // Forma profissional e suave de animar frame a frame
+                        } else {
+                            el.innerText = target;
+                        }
+                    };
+                    updateCount();
+                    observer.unobserve(el);
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.stat-number').forEach(element => {
+            numberObserver.observe(element);
+        });
+
+        // 5. Accordion do FAQ (Acessível)
+        document.querySelectorAll('.faq-question').forEach(button => {
+            button.addEventListener('click', () => {
+                const faqItem = button.parentElement;
+                const isActive = faqItem.classList.contains('active');
+
+                // Fecha todas
+                document.querySelectorAll('.faq-item').forEach(item => {
+                    item.classList.remove('active');
+                });
+
+                // Abre apenas a clicada se não estava ativa
+                if (!isActive) {
+                    faqItem.classList.add('active');
+                }
+            });
+        });
+
+        // 6. Slider de Depoimentos Lógico
+        let slideIndex = 0;
+        const slides = document.querySelectorAll('.testi-item');
+        const dots = document.querySelectorAll('.nav-dot');
+        let sliderInterval;
+
+        function setSlide(index) {
+            slides.forEach(s => s.classList.remove('active'));
+            dots.forEach(d => d.classList.remove('active'));
+            
+            slides[index].classList.add('active');
+            dots[index].classList.add('active');
+            slideIndex = index;
+        }
+
+        function startSlider() {
+            sliderInterval = setInterval(() => {
+                let next = (slideIndex + 1) % slides.length;
+                setSlide(next);
+            }, 6000);
+        }
+
+        dots.forEach((dot, index) => {
+            dot.addEventListener('click', () => {
+                clearInterval(sliderInterval); // Reseta o timer se o usuário interagir
+                setSlide(index);
+                startSlider();
+            });
+        });
+
+        startSlider();
+
+        // 7. Simulação de Envio de Formulário (com Reset Visual)
+        const form = document.getElementById('formContato');
+        form.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const btn = form.querySelector('button');
+            const originalText = btn.innerText;
+            const originalBg = btn.style.background;
+            
+            btn.innerText = 'Processando...';
+            btn.style.opacity = '0.8';
+            btn.disabled = true;
+
+            // Simula a requisição ao servidor
+            setTimeout(() => {
+                btn.innerText = 'Mensagem Enviada!';
+                btn.style.background = '#25D366';
+                btn.style.borderColor = '#25D366';
+                btn.style.color = '#fff';
+                btn.style.opacity = '1';
+                form.reset();
+
+                // Retorna o botão ao estado original após 4 segundos para nova submissão, se desejado
+                setTimeout(() => {
+                    btn.innerText = originalText;
+                    btn.style.background = originalBg;
+                    btn.style.borderColor = '';
+                    btn.disabled = false;
+                }, 4000);
+
+            }, 1500);
+        });
+    </script>
+</body>
+</html>
